@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriNex | Professional Diet Consultation</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .success-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 top-0 left-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-leaf text-emerald-500 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-emerald-900">NutriNex</span>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#home" class="hover:text-emerald-600 transition">Home</a>
+                    <a href="#about" class="hover:text-emerald-600 transition">About</a>
+                    <a href="#services" class="hover:text-emerald-600 transition">Services</a>
+                    <a href="#contact" class="hover:text-emerald-600 transition">Contact</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#intake" class="bg-emerald-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-emerald-600 transition shadow-md">Get Started</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 bg-white p-8 md:hidden">
+        <div class="flex justify-end">
+            <button id="close-menu" class="text-gray-600">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div class="flex flex-col space-y-6 mt-8 text-xl font-semibold">
+            <a href="#home" class="mobile-link">Home</a>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#services" class="mobile-link">Services</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+            <a href="#intake" class="mobile-link text-emerald-500">Free Consultation</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                    Personalized Nutrition for a <span class="text-emerald-500">Healthier You</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    Science-backed diet plans tailored to your lifestyle. Whether it's weight management or therapeutic nutrition, we've got you covered.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#intake" class="bg-emerald-500 text-white px-8 py-4 rounded-xl text-center font-bold hover:bg-emerald-600 transition shadow-lg">Start Journey</a>
+                    <a href="#services" class="bg-white text-emerald-700 border-2 border-emerald-100 px-8 py-4 rounded-xl text-center font-bold hover:bg-emerald-50 transition">View Services</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=800" alt="Healthy Food" class="rounded-3xl shadow-2xl relative z-10 w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">About NutriNex</h2>
+                <div class="w-20 h-1.5 bg-emerald-500 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        We believe that nutrition is the cornerstone of a vibrant life. Our certified clinical nutritionists work one-on-one with you to understand your biology, habits, and goals.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="p-4 bg-gray-50 rounded-xl">
+                            <h3 class="font-bold text-emerald-600 text-2xl">5k+</h3>
+                            <p class="text-sm text-gray-500">Happy Clients</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-xl">
+                            <h3 class="font-bold text-emerald-600 text-2xl">10+</h3>
+                            <p class="text-sm text-gray-500">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800" class="rounded-2xl shadow-xl" alt="Consultation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Specialties</h2>
+                <div class="w-20 h-1.5 bg-emerald-500 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-weight-scale text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Weight Management</h3>
+                    <p class="text-gray-500">Sustainable weight loss and gain programs that focus on metabolic health rather than starvation.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-heart-pulse text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">PCOS & Thyroid</h3>
+                    <p class="text-gray-500">Hormonal balance through therapeutic nutrition and specialized micronutrient planning.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-notes-medical text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Clinical Nutrition</h3>
+                    <p class="text-gray-500">Expert guidance for Diabetes management, Hypertension, and digestive health issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-emerald-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8">Why Choose NutriNex?</h2>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <i class="fas fa-check-circle text-emerald-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Personalized Approach</h4>
+                                <p class="text-emerald-200">No cookie-cutter plans. Every meal is designed for your specific body needs.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-check-circle text-emerald-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Constant Support</h4>
+                                <p class="text-emerald-200">24/7 WhatsApp support to help you stay on track and answer your queries.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <i class="fas fa-check-circle text-emerald-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Science-Based</h4>
+                                <p class="text-emerald-200">Our protocols are backed by the latest clinical research in nutritional science.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-emerald-800 p-8 rounded-3xl">
+                    <blockquote class="text-xl italic font-light mb-6">
+                        "Choosing NutriNex was the best decision for my health. I lost 12kg in 4 months and my PCOS symptoms have significantly improved."
+                    </blockquote>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                            <img src="https://i.pravatar.cc/150?u=1" alt="User">
+                        </div>
+                        <div>
+                            <p class="font-bold text-emerald-200">Sarah Jenkins</p>
+                            <p class="text-sm text-emerald-400 uppercase tracking-widest">PCOS Client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intake Form Section -->
+    <section id="intake" class="py-20 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Start Consultation</h2>
+                    <p class="text-gray-500">Fill in your details for a personalized plan</p>
+                </div>
+
+                <form id="consultationForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Name -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Full Name *</label>
+                            <input type="text" id="fullName" required class="form-input" placeholder="John Doe">
+                        </div>
+                        <!-- Age -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Age *</label>
+                            <input type="number" id="age" required class="form-input" placeholder="25">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Gender -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Gender *</label>
+                            <select id="gender" required class="form-input bg-white">
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <!-- Height -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Height (cm) *</label>
+                            <input type="number" id="height" required class="form-input" placeholder="175">
+                        </div>
+                        <!-- Weight -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Weight (kg) *</label>
+                            <input type="number" id="weight" required class="form-input" placeholder="70">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Goal -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Consultation Goal *</label>
+                            <select id="goal" required class="form-input bg-white">
+                                <option value="">Select Primary Goal</option>
+                                <option value="Weight Loss">Weight Loss</option>
+                                <option value="Weight Gain">Weight Gain</option>
+                                <option value="PCOS">PCOS Management</option>
+                                <option value="Diabetes">Diabetes Care</option>
+                                <option value="Thyroid">Thyroid Management</option>
+                            </select>
+                        </div>
+                        <!-- Preference -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-gray-700">Food Preference *</label>
+                            <select id="preference" required class="form-input bg-white">
+                                <option value="">Select Preference</option>
+                                <option value="Veg">Vegetarian</option>
+                                <option value="Non-Veg">Non-Vegetarian</option>
+                                <option value="Eggetarian">Eggetarian</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Medical History -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">Medical History / Concerns</label>
+                        <textarea id="medicalHistory" rows="3" class="form-input" placeholder="Any allergies, existing conditions, or medications..."></textarea>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700">WhatsApp Number *</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-400"><i class="fab fa-whatsapp"></i></span>
+                            <input type="tel" id="whatsapp" required class="form-input pl-10" placeholder="+1 234 567 890">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-emerald-700 transition shadow-lg transform hover:-translate-y-1">
+                        Submit My Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 text-white mb-6">
+                        <i class="fas fa-leaf text-emerald-500 text-2xl"></i>
+                        <span class="font-bold text-xl">NutriNex</span>
+                    </div>
+                    <p class="max-w-sm mb-6">Expert nutritional guidance and lifestyle coaching for lasting wellness transformation.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-emerald-500 transition text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-emerald-500 transition text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-emerald-500 transition text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#intake" class="hover:text-white transition">Start Diet</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-envelope mt-1"></i>
+                            <span>hello@nutrinex.com</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-phone mt-1"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm">
+                &copy; 2026 NutriNex Consultation. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="success-modal flex">
+        <div class="bg-white p-8 rounded-3xl max-w-sm w-full mx-4 text-center transform scale-95 transition-transform">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Profile Saved!</h3>
+            <p class="text-gray-500 mb-8">Thank you – our nutritionist will contact you shortly via WhatsApp.</p>
+            <button id="closeModal" class="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-emerald-600 transition">
+                Got it
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const intakeForm = document.getElementById('consultationForm');
+        const successModal = document.getElementById('successModal');
+        const closeModal = document.getElementById('closeModal');
+
+        // Mobile Menu Toggle
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const closeMobileMenu = () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        // Form Handling
+        intakeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Collect Form Data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                age: document.getElementById('age').value,
+                gender: document.getElementById('gender').value,
+                height: document.getElementById('height').value,
+                weight: document.getElementById('weight').value,
+                goal: document.getElementById('goal').value,
+                preference: document.getElementById('preference').value,
+                medicalHistory: document.getElementById('medicalHistory').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                submittedAt: new Date().toISOString()
+            };
+
+            // Save to LocalStorage
+            let submissions = JSON.parse(localStorage.getItem('nutrinex_leads') || '[]');
+            submissions.push(formData);
+            localStorage.setItem('nutrinex_leads', JSON.stringify(submissions));
+
+            // Show Success UI
+            successModal.style.display = 'flex';
+            intakeForm.reset();
+        });
+
+        // Close Modal
+        closeModal.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+
+        // Handle clicks outside modal
+        window.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
